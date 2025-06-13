@@ -57,6 +57,18 @@ class CarsController < ApplicationController
     end
   end
 
+  # EMAIL CONFIRMATION / cars created
+  def create
+    @car = Car.new(car_params)
+    if @car.save
+      CarMailer.with(car: @car).new_car_email.deliver_now
+      redirect_to @car, notice: 'Car was successfully created.'
+    else
+      render :new
+    end
+  end
+
+
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_car
